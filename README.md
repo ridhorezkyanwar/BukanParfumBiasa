@@ -55,6 +55,16 @@ npm run build
 npm run preview
 ```
 
+## Pengujian otomatis
+
+Helper produk dipisahkan ke `product-utils.js` dan diuji dengan test runner bawaan Node (tanpa dependency tambahan):
+
+```bash
+npm test
+```
+
+CI menjalankan `npm test`, audit dependency produksi, dan build produksi pada setiap push dan pull request ke `main`.
+
 ## Catatan konfigurasi dan keamanan
 
 - Variabel berawalan `VITE_` disertakan ke bundle sisi-klien dan dapat dilihat oleh pengunjung situs. Gunakan hanya token Contentful Delivery yang bersifat read-only dan dibatasi pada kebutuhan publik; jangan gunakan token Management API atau kredensial privat.
@@ -64,4 +74,4 @@ npm run preview
 
 ## Batasan
 
-Ini adalah landing page frontend. Ketika Contentful belum dikonfigurasi, demo publik memakai produk dan harga ilustratif yang diberi label data contoh; jangan memperlakukannya sebagai penawaran jual yang aktif. README ini tidak mengklaim adanya proses checkout, pembayaran, inventori real-time, ataupun pengujian otomatis yang telah lulus.
+Ini adalah landing page frontend. Ketika Contentful belum dikonfigurasi, demo publik memakai produk dan harga ilustratif yang diberi label data contoh; jangan memperlakukannya sebagai penawaran jual yang aktif. README ini tidak mengklaim adanya proses checkout, pembayaran, atau inventori real-time. Pengujian otomatis yang tersedia hanya mencakup helper produk (`product-utils.js`), bukan seluruh alur UI di browser.
