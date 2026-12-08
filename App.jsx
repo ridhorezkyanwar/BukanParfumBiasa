@@ -8,6 +8,7 @@ import {
   faClock,
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
+import { DEMO_PRODUCTS, resolveProducts } from "./product-utils.js";
 
 const space = import.meta.env.VITE_CONTENTFUL_SPACE_ID;
 const accessToken = import.meta.env.VITE_CONTENTFUL_DELIVERY_TOKEN;
@@ -16,36 +17,6 @@ const accessToken = import.meta.env.VITE_CONTENTFUL_DELIVERY_TOKEN;
 const client = space && accessToken
   ? createClient({ space, accessToken })
   : null;
-
-const DEMO_PRODUCTS = [
-  {
-    id: "demo-amber",
-    name: "Amber Night (Contoh)",
-    description: "Contoh aroma warm dengan karakter amber dan kayu.",
-    price: 149000,
-    category: "Warm & Woody",
-    image: null,
-    featured: true,
-  },
-  {
-    id: "demo-citrus",
-    name: "Citrus Morning (Contoh)",
-    description: "Contoh aroma segar untuk menemani rutinitas sehari-hari.",
-    price: 129000,
-    category: "Fresh & Citrus",
-    image: null,
-    featured: false,
-  },
-  {
-    id: "demo-floral",
-    name: "Soft Bloom (Contoh)",
-    description: "Contoh aroma floral dengan karakter lembut.",
-    price: 139000,
-    category: "Floral",
-    image: null,
-    featured: false,
-  },
-];
 
 function App() {
   const [products, setProducts] = useState([]);
@@ -65,22 +36,9 @@ function App() {
       .getEntries({ content_type: "parfumes" })
       .then((response) => {
         if (cancelled) return;
-        const items = response.items.map((item) => ({
-          id: item.sys.id,
-          name: item.fields.name,
-          description: item.fields.description,
-          price: item.fields.price,
-          category: item.fields.category,
-          image: item.fields.image?.fields?.file?.url,
-          featured: item.fields.featured,
-        }));
-        if (items.length > 0) {
-          setProducts(items);
-          setIsDemoData(false);
-        } else {
-          setProducts(DEMO_PRODUCTS);
-          setIsDemoData(true);
-        }
+        const items = resolveProducts(response.items);
+        setProducts(items);
+        setIsDemoData(items === DEMO_PRODUCTS);
         setLoading(false);
       })
       .catch(() => {
